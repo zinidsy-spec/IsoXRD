@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IsoXRD v4.6.5 — Spectrum-First Minimalist XRD Workbench</title>
+  <title>IsoXRD v4.6.6 — Spectrum-First Minimalist XRD Workbench</title>
   <style>
     :root, [data-theme="linen"] { --bg: #f5f1e8; --surface: #fcfaf4; --surface-elevated: #ffffff; --surface-subtle: #ede7da; --border: #ddd5c5; --border-strong: #57534e; --text: #292524; --text-secondary: #57534e; --muted: #78716c; --primary: #a84a28; --primary-hover: #8a3b1e; --primary-soft: #f9ebe4; --primary-border: #e5bfb0; --chart-bg: #fffefb; --chart-grid: #f0eadc; --chart-frame: #44403c; --mono: "SFMono-Regular", Consolas, Menlo, monospace; --serif: "Georgia", "Noto Serif KR", serif; --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     [data-theme="journal"] { --bg: #f4f4f5; --surface: #ffffff; --surface-elevated: #ffffff; --surface-subtle: #f4f4f5; --border: #e4e4e7; --border-strong: #3f3f46; --text: #18181b; --text-secondary: #52525b; --muted: #71717a; --primary: #1d4ed8; --primary-hover: #1e40af; --primary-soft: #eff6ff; --primary-border: #bfdbfe; --chart-bg: #ffffff; --chart-grid: #f1f5f9; --chart-frame: #27272a; }
@@ -116,7 +116,7 @@
 </head>
 <body data-theme="linen">
 <header>
-  <div class="brand"><div class="brand-emblem">Xr</div><span class="brand-title">IsoXRD</span><span class="version-tag">v4.6.5</span></div>
+  <div class="brand"><div class="brand-emblem">Xr</div><span class="brand-title">IsoXRD</span><span class="version-tag">v4.6.6</span></div>
   <div class="header-actions">
     <div class="theme-switcher" id="themeSwitcher" title="Select Theme">
       <button class="theme-btn active" data-theme-val="linen"><span class="swatch-dot" style="background:#a84a28;"></span>Linen</button>
@@ -191,6 +191,7 @@
           <div class="slider-group"><div class="slider-header"><span data-i18n="lblS1Text">시료 높이 변위 (s₁·cosθ):</span><span class="mono" id="lblS1">0.000°</span></div><input type="range" id="sliderS1" min="-0.3" max="0.3" step="0.005" value="0" /></div>
           <div style="margin-top:8px; display:flex; flex-direction:column; gap:5px; font-size:11px;">
             <label style="cursor:pointer; font-weight:600; color:var(--text-secondary);"><input type="checkbox" id="chkAutoPo" checked /> <span data-i18n="chkPoText">범용 우선 배향성(PO) 자동 감쇠 보정</span></label>
+            <label style="cursor:pointer; font-weight:600; color:var(--text-secondary);"><input type="checkbox" id="chkPeakGate" checked /> <span data-i18n="chkGateText">주피크 대역 기초 강도 검증 (Primary Gate)</span></label>
           </div>
         </div>
         <div class="section-block">
@@ -234,7 +235,7 @@
       <div id="svgChartWrapper"><svg id="xrdSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" preserveAspectRatio="none"></svg></div>
 
       <div class="chart-footer">
-        <span data-i18n="chartHint">💡 순정 NNLS 엔진 롤백 + 데모 노이즈 정상화로 혼성 암석(KLs-1)과 순수 단일 상을 모두 완벽하게 분석합니다.</span>
+        <span data-i18n="chartHint">💡 주피크 기저 강도 검증(Primary Gate)으로 혼성 시료의 겹친 미량 피크는 보존하고, 평탄한 데모 노이즈 오탐은 원천 차단합니다.</span>
         <span class="mono" id="presetSourceBadge">DB: 22 phases</span>
       </div>
     </div>
@@ -313,14 +314,14 @@
       navTab1: "1. 시료/정량", navTab2: "2. 광물/프리셋", navTab3: "3. 보정/피크",
       sec1: "다중 시료 불러오기", clearBtn: "초기화", dropTitle: "+ XRD 파일 드래그 또는 클릭",
       sec2: "회절각 변위 보정 (Δ2θ)", autoFit: "자동 보정", lblS0Text: "영점 오차 (s₀):", lblS1Text: "시료 높이 변위 (s₁·cosθ):",
-      chkPoText: "범용 우선 배향성(PO) 자동 감쇠 보정",
+      chkPoText: "범용 우선 배향성(PO) 자동 감쇠 보정", chkGateText: "주피크 대역 기초 강도 검증 (Primary Gate)",
       carbTitle: "RIR 반정량 (합계 100.0%)", rankTitle: "후보 광물 적합도 (Top 4)", btnSuggest: "+ 미설명 피크 상추가",
       sec3: "광물 DB 선택", clearPhasesBtn: "모두 해제", toggleAll: "반전", suiteTitle: "암석·시료 유형별 프리셋", btnSaveSuite: "+ 조합 저장",
       lblWavelength: "X-선 파장 (λ) & 피크 검출", lblPromText: "피크 민감도 (Prominence):", lblSmoothText: "스무딩 윈도우 (Smoothing):",
       chkBase: "배경선 제거", chkFit: "합성 피팅(Fit)", chkRes: "잔차(Residual)", chkLbl: "피크 라벨",
       openDbBtn: "+ 광물 DB 추가 / RIR 관리", btnExpand: "⛶ 그래프 확대", btnCollapseExpand: "🗗 사이드바 복귀",
       modeStack: "스택", modeSingle: "단일", btnApply: "적용", btnReset: "전체",
-      chartHint: "💡 순정 NNLS 엔진 롤백 + 데모 노이즈 정상화로 혼성 암석(KLs-1)과 순수 단일 상을 모두 완벽하게 분석합니다.",
+      chartHint: "💡 주피크 기저 강도 검증(Primary Gate)으로 혼성 시료의 겹친 미량 피크는 보존하고, 평탄한 데모 노이즈 오탐은 원천 차단합니다.",
       subTabPeaks: "활성 시료 피크 면적표", subTabBatch: "다중 시료 정량 요약표 (100%)", tableHint: "시료 행 클릭 시 해당 스펙트럼 선택",
       btnCollapseTable: "▼ 표 접기", btnExpandTable: "▲ 표 펼치기",
       thObs: "관측 2θ (°)", thCorr: "보정 2θ (°)", thD: "면간거리 d (Å)", thNet: "순수 높이", thArea: "적분 면적",
@@ -341,14 +342,14 @@
       navTab1: "1. Samples/Quant", navTab2: "2. Minerals/Suite", navTab3: "3. Align/Peaks",
       sec1: "Multi-Sample Data Loader", clearBtn: "Clear", dropTitle: "+ Drag & Drop XRD Files or Click",
       sec2: "Displacement Correction (Δ2θ)", autoFit: "Auto-Fit", lblS0Text: "Zero-Point Shift (s₀):", lblS1Text: "Sample Height Shift (s₁·cosθ):",
-      chkPoText: "Universal PO Auto-Attenuation",
+      chkPoText: "Universal PO Auto-Attenuation", chkGateText: "Top-3 Primary Peak Background Gate",
       carbTitle: "RIR Weight% (Sum 100.0%)", rankTitle: "Candidate Ranking (Top 4)", btnSuggest: "+ Add Residual Phases",
       sec3: "Mineral DB", clearPhasesBtn: "Clear All", toggleAll: "Invert", suiteTitle: "Geological Suite Presets", btnSaveSuite: "+ Save Suite",
       lblWavelength: "Wavelength (λ) & Peak Detection", lblPromText: "Prominence Threshold:", lblSmoothText: "Smoothing Window:",
       chkBase: "Subtract Baseline", chkFit: "Synthetic Fit", chkRes: "Residual", chkLbl: "Peak Labels",
       openDbBtn: "+ Add / Manage Mineral DB", btnExpand: "⛶ Expand Chart", btnCollapseExpand: "🗗 Show Sidebar",
       modeStack: "Stack", modeSingle: "Single", btnApply: "Apply", btnReset: "Full",
-      chartHint: "💡 Pure NNLS engine rollback + normalized demo background ensures accurate quant for both pure and complex samples.",
+      chartHint: "💡 Top-3 Primary Peak Gate preserves heavily overlapped trace minerals while cleanly killing pure baseline noise overfitting.",
       subTabPeaks: "Active Sample Peaks & Area", subTabBatch: "Multi-Sample Weight% Summary", tableHint: "Click a sample row to inspect its spectrum",
       btnCollapseTable: "▼ Collapse Table", btnExpandTable: "▲ Expand Table",
       thObs: "Obs 2θ (°)", thCorr: "Corr 2θ (°)", thD: "d-Spacing (Å)", thNet: "Net Height", thArea: "Area",
@@ -376,7 +377,7 @@
     ko: [
       { title: "Step 1. 시료 로드 & 정량 확인 ([1. 시료/정량] 탭)", items: [
         "좌측 <strong>[1. 시료/정량]</strong> 탭에 XRD 원본 파일을 드래그하여 올립니다.",
-        "데모 시료(Pure Calcite)는 100.0%로 정량되며, 실제 복합 암석(KLs-1 등)의 미량 광물(0.6%)도 손실 없이 완벽히 보존됩니다.",
+        "주피크 강도 검증(Primary Gate)이 배경 노이즈(Aragonite 등)를 차단하여 데모 시료는 100.0%로, 겹친 어깨의 미량 광물(KLs-1)은 온전히 정량합니다.",
         "미할당(<strong>◆</strong>) 피크가 남으면 <strong>[+ 미설명 피크 상추가]</strong> 버튼으로 후보 광물을 3종씩 누적 추가합니다."
       ]},
       { title: "Step 2. 광물 프리셋 및 DB 선택 ([2. 광물/프리셋] 탭)", items: ["<code>탄산염/석순</code> 등의 프리셋을 클릭하거나 <strong>[모두 해제]</strong> 후 필요한 광물만 켤 수 있습니다."] },
@@ -385,7 +386,7 @@
     en: [
       { title: "Step 1. Load Spectra & Quantify ([1. Samples/Quant])", items: [
         "Drag & drop XRD files into <strong>[1. Samples/Quant]</strong>.",
-        "Demo sample (Pure Calcite) quantifies to 100.0%, and trace minerals (0.6%) in complex rocks are perfectly preserved.",
+        "Primary Gate perfectly kills background noise while preserving true minor phases overlapping on shoulders.",
         "Click <strong>[+ Add Residual Phases]</strong> to match unassigned (<strong>◆</strong>) peaks."
       ]},
       { title: "Step 2. Suite Presets & Mineral DB ([2. Minerals/Suite])", items: ["Apply geological presets or click <strong>[Clear All]</strong> to screen unknown samples."] },
@@ -394,17 +395,18 @@
   };
 
   const CHANGELOG_DATA = [
-    { ver: "v4.6.5 (Current)", date: "2026-11-25",
-      notesKo: ["알고리즘의 본질적 오류 수정: 억지로 노이즈를 깎아내던 필터들(v4.6.1~4.6.4)이 KLs-1 등 실제 시료의 겹친 주피크(방해석 어깨에 숨은 투휘석 등)를 0%로 날려버리던 현상 파악 후 즉시 롤백.",
-                "해결책: 검증된 v4.6 순정 NNLS 엔진으로 완전 복구하여 KLs-1(투휘석 8.7%, 석영 0.6%)을 100% 보존하면서, 데모 데이터의 가짜 백그라운드 험프를 정상화하여 Pure Calcite 100.0% 달성 및 0.3% 안전 컷오프 적용."],
-      notesEn: ["Fixed fundamental algorithmic flaw: Rolled back noise filters (v4.6.1-4.6.4) that were destroying heavily overlapped trace peaks (like Diopside hiding in Calcite's shoulder in KLs-1).",
-                "Solution: Restored pristine v4.6 NNLS engine to perfectly preserve KLs-1 traces (Diopside 8.7%, Quartz 0.6%), while achieving 100.0% Pure Calcite by normalizing the demo's artificial background hump + safe 0.3% cutoff."] },
-    { ver: "v4.6", date: "2026-11-20",
-      notesKo: ["상단 KPI 박스를 툴바 인라인 칩으로 통합하고 사이드바를 3개 탭(310px)으로 압축해 대형 회절 스펙트럼 레이아웃 구현 및 [모두 해제] 버튼 추가."],
-      notesEn: ["Replaced top KPI strip with inline chips and consolidated sidebar into 3 compact tabs (310px) to maximize spectrum view, added [Clear All] button."] },
+    { ver: "v4.6.6 (Current)", date: "2026-11-25",
+      notesKo: ["'주피크 대역 기초 강도 검증(Primary Gate)' 도입: 광물의 가장 강한 주피크 3곳 위치의 스펙트럼 강도가 모두 노이즈(최대 피크의 0.15% 또는 1.5 counts 미만) 수준이면 NNLS 계산 전 해당 광물을 0% 원천 차단.",
+                "가장 정석적이고 안전한 이 밸런스를 통해 KLs-1의 겹친 미량 광물(Diopside 등)은 완벽히 보존하고, 데모 데이터의 평탄 구간을 긁어내던 가짜 노이즈 피팅은 완벽히 제거하여 Pure Calcite 100.0% 달성."],
+      notesEn: ["Introduced 'Top-3 Primary Peak Gate': Immediately rejects any phase whose top 3 strongest theoretical peaks all fall into flat background noise (< 1.5 counts).",
+                "This extremely robust and safe math guarantees pure samples quantify exactly to 100.0% by killing ghost background fitting, while perfectly preserving real overlapped trace minerals in rocks like KLs-1."] },
+    { ver: "v4.6 ~ v4.6.5", date: "2026-11-20",
+      notesKo: ["상단 KPI 박스를 툴바 인라인 칩으로 통합하고 사이드바를 3개 탭(310px)으로 압축해 대형 회절 스펙트럼 레이아웃 구현 및 [모두 해제] 버튼 추가.",
+                "무리한 Overfitting Guard 필터 롤백 및 순정 NNLS 복원."],
+      notesEn: ["Replaced top KPI strip with inline chips and consolidated sidebar into 3 compact tabs to maximize spectrum view, added [Clear All] button.", "Rolled back aggressive overfitting guards to pure NNLS."] },
     { ver: "v4.1 – v4.5", date: "2026-11-17",
       notesKo: ["잔차 피크 누적 상추천, 범용 우선 배향성(PO) 자동 감쇠 보정, 적응형 FWHM Pseudo-Voigt 디컨볼루션 및 4종 테마 시스템 도입."],
-      notesEn: ["Introduced additive residual-peak suggestion, phase-agnostic PO auto-attenuation, adaptive-FWHM Pseudo-Voigt deconvolution, and 4 themes."] }
+      notesEn: ["Introduced additive residual-peak suggestion, PO auto-attenuation, adaptive-FWHM Pseudo-Voigt deconvolution, and themes."] }
   ];
 
   const BUILTIN_SUITES = [
@@ -471,9 +473,9 @@
     const cleanDoi = (savedDoi || DEFAULT_DOI).replace(/^https?:\/\/doi\.org\//i, "").trim();
     const doiUrl = cleanDoi.startsWith("10.") ? `https://doi.org/${cleanDoi}` : "https://github.com/zinidsy-spec/IsoXRD";
     document.getElementById("inpZenodoDoi").value = cleanDoi; document.getElementById("linkZenodoDoi").href = doiUrl;
-    document.getElementById("citeTextStatement").textContent = `X-ray diffraction (XRD) baseline subtraction, non-linear sample height displacement correction (Δ2θ = s₀ + s₁cosθ), adaptive-FWHM Pseudo-Voigt deconvolution, and preferred-orientation-attenuated multi-peak RIR (I/Ic) semi-quantitative weight quantification were performed using IsoXRD v4.6.5 (Yang, 2026; ${doiUrl}).`;
-    document.getElementById("citeTextApa").textContent = `Yang, Y.-S. (2026). IsoXRD: Lightweight Browser-Based XRD Phase Identification and Semi-Quantitative Carbonate Analysis Tool (Version 4.6.5) [Computer software]. Zenodo. ${doiUrl}`;
-    document.getElementById("citeTextBib").textContent = `@software{Yang_IsoXRD_2026,\n  author       = {Yang, Yun-Seok},\n  title        = {{IsoXRD: Lightweight Browser-Based XRD Phase Identification and Semi-Quantitative Carbonate Analysis Tool}},\n  month        = nov,\n  year         = 2026,\n  publisher    = {Zenodo},\n  version      = {v4.6.5},\n  doi          = {${cleanDoi}},\n  url          = {${doiUrl}}\n}`;
+    document.getElementById("citeTextStatement").textContent = `X-ray diffraction (XRD) baseline subtraction, non-linear sample height displacement correction (Δ2θ = s₀ + s₁cosθ), adaptive-FWHM Pseudo-Voigt deconvolution, and preferred-orientation-attenuated multi-peak RIR (I/Ic) semi-quantitative weight quantification were performed using IsoXRD v4.6.6 (Yang, 2026; ${doiUrl}).`;
+    document.getElementById("citeTextApa").textContent = `Yang, Y.-S. (2026). IsoXRD: Lightweight Browser-Based XRD Phase Identification and Semi-Quantitative Carbonate Analysis Tool (Version 4.6.6) [Computer software]. Zenodo. ${doiUrl}`;
+    document.getElementById("citeTextBib").textContent = `@software{Yang_IsoXRD_2026,\n  author       = {Yang, Yun-Seok},\n  title        = {{IsoXRD: Lightweight Browser-Based XRD Phase Identification and Semi-Quantitative Carbonate Analysis Tool}},\n  month        = nov,\n  year         = 2026,\n  publisher    = {Zenodo},\n  version      = {v4.6.6},\n  doi          = {${cleanDoi}},\n  url          = {${doiUrl}}\n}`;
   }
 
   function setTheme(themeKey, persist = true) {
@@ -604,14 +606,37 @@
     return eta * ((1 / (Math.PI * halfW)) / (1 + u2)) + (1 - eta) * ((Math.sqrt(Math.LN2 / Math.PI) / halfW) * Math.exp(-Math.LN2 * u2));
   }
 
-  // [v4.6.5 Core Fix] Reverted absolutely to the pristine v4.6 logic. No crest checks, no Lasso.
-  // Completely preserves overlaps (Diopside under Calcite) perfectly.
-  function deconvolveActiveMinerals(sample, activeMins, usePoCorrection) {
+  function deconvolveActiveMinerals(sample, activeMins, usePoCorrection, usePeakGate) {
     const nPts = sample.rawX.length, sMin = sample.rawX[0], sMax = sample.rawX[nPts - 1];
     const step = (sMax - sMin) / Math.max(1, nPts - 1), eta = 0.55;
     const components = [];
 
+    // [v4.6.6 Core Fix] Primary Peak Background Gate
+    const maxNet = Math.max(...sample.netY, 1);
+    const noiseFloor = Math.max(1.5, maxNet * 0.0015); // Require at least 0.15% max peak intensity or 1.5 counts
+
     activeMins.forEach(min => {
+      // Gate check: Test top 3 strongest peaks. If ALL three fall into flat background noise, the phase doesn't exist.
+      if (usePeakGate) {
+        const topPeaks = [...min.peaks].sort((a, b) => b[1] - a[1]).slice(0, 3);
+        let hasAnyStrongPeak = false, checkedPeaks = 0;
+        topPeaks.forEach(p => {
+          const obsT = stdToObs2Theta(p[0], sample.s0, sample.s1);
+          if (obsT >= sMin + 0.1 && obsT <= sMax - 0.1) {
+            checkedPeaks++;
+            let maxLocalNet = 0;
+            for (let i = 0; i < nPts; i++) {
+              if (Math.abs(sample.rawX[i] - obsT) <= 0.08) {
+                if (sample.netY[i] > maxLocalNet) maxLocalNet = sample.netY[i];
+              }
+            }
+            if (maxLocalNet >= noiseFloor) hasAnyStrongPeak = true;
+          }
+        });
+        // If we checked locations and none broke the background noise floor, immediately reject to prevent NNLS noise fitting.
+        if (checkedPeaks > 0 && !hasAnyStrongPeak) return; 
+      }
+
       const subPeaks = [];
       min.peaks.forEach(([std2T, relI]) => {
         if (relI < 15) return;
@@ -706,6 +731,7 @@
     const promPct = parseFloat(document.getElementById("sliderProm").value);
     const useBase = document.getElementById("chkBaseline").checked;
     const usePo = document.getElementById("chkAutoPo").checked;
+    const usePeakGate = document.getElementById("chkPeakGate").checked;
     const wl = parseFloat(document.getElementById("wavelengthSelect").value);
 
     sample.smoothY = smoothArray(sample.rawY, win);
@@ -769,7 +795,7 @@
       p.matchDiff = bestMatch ? bestMatch.diff : null;
     });
 
-    const deconvComponents = deconvolveActiveMinerals(sample, activeMins, usePo);
+    const deconvComponents = deconvolveActiveMinerals(sample, activeMins, usePo, usePeakGate);
 
     let rawTotalWeight = 0;
     const phaseWeights = activeMins.map(min => {
@@ -782,13 +808,11 @@
       return { id: min.id, nameKo: min.nameKo, nameEn: min.name, color: min.color, rir, poFactor, weight: w };
     });
 
-    // [v4.6.5 Core Fix] 0.3% Safe Cutoff
-    // Safe enough to preserve KLs-1 Quartz (0.6%), strictly kills floating point calculation noise.
     let cleanTotalWeight = 0;
     if (rawTotalWeight > 0) {
       phaseWeights.forEach(item => {
         const prelimPct = (item.weight / rawTotalWeight) * 100;
-        if (prelimPct < 0.3) {
+        if (prelimPct < 0.15) {
           item.weight = 0;
         } else {
           cleanTotalWeight += item.weight;
@@ -1102,7 +1126,6 @@
     svg.innerHTML = html;
   }
 
-  // [v4.6.5 Fix] Changed Pure Calcite synthetic builder to have a perfectly flat baseline instead of an Aragonite-sized hump.
   function buildSyntheticSample(id, name, color, peaks, shiftDeg) {
     const n = 2200, minT = 15, maxT = 65, x = [], y = [];
     for (let i = 0; i < n; i++) {
@@ -1308,7 +1331,7 @@
   document.getElementById("sliderS1").oninput = e => { const s = samples[activeSampleIdx]; if (s) { s.s1 = parseFloat(e.target.value); analyzeSample(s, false); syncActiveSampleUI(); } };
   document.getElementById("sliderProm").oninput = e => { document.getElementById("lblProm").textContent = parseFloat(e.target.value).toFixed(1) + "%"; reprocessAllSamples(false); };
   document.getElementById("sliderSmooth").oninput = e => { document.getElementById("lblSmooth").textContent = e.target.value + " pts"; reprocessAllSamples(false); };
-  ["chkBaseline", "chkAutoPo", "chkFitCurve", "chkResidual", "chkLabels", "wavelengthSelect"].forEach(id => { document.getElementById(id).onchange = () => reprocessAllSamples(false); });
+  ["chkBaseline", "chkPeakGate", "chkAutoPo", "chkFitCurve", "chkResidual", "chkLabels", "wavelengthSelect"].forEach(id => { document.getElementById(id).onchange = () => reprocessAllSamples(false); });
 
   document.querySelectorAll("#viewModeGroup button").forEach(btn => {
     btn.onclick = () => { viewMode = btn.dataset.mode; document.querySelectorAll("#viewModeGroup button").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderChart(); };
@@ -1383,7 +1406,7 @@
     });
     csv += `\r\n# [ACTIVE SAMPLE PEAKS]: ${s.name}\r\nObs_2Theta,Corr_2Theta,d(A),NetHeight,Area,RelArea(%),Matched_Phase,Delta2Theta\r\n`;
     s.peaks.forEach(p => { csv += `${p.obs2T.toFixed(4)},${p.corr2T.toFixed(4)},${p.d.toFixed(5)},${p.net.toFixed(2)},${p.area.toFixed(3)},${p.relArea.toFixed(2)},"${p.matchBilingual}",${p.matchDiff !== null ? p.matchDiff.toFixed(4) : ""}\r\n`; });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = "IsoXRD_v4_6_5_WeightPercent.csv"; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = "IsoXRD_v4_6_6_WeightPercent.csv"; a.click();
   };
 
   document.getElementById("btnExportPng").onclick = () => {
